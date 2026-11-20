@@ -1,0 +1,68 @@
+/* Node Structure
+class Node {
+	public:
+	int data;
+	Node* left, *right;
+	Node(int val) {
+		data = val;
+		left = right = nullptr;
+	}
+}; */
+
+class Solution {
+	bool isleaf(Node*root) {
+		if (root->left == NULL && root->right == NULL)
+			return true;
+		else return false;
+	}
+	void leftboundry(Node*root,vector<int>&ans){
+	    Node*node=root->left;
+	    while(node){
+	        if(!isleaf(node)) ans.push_back(node->data);
+	        if(node->left) node=node->left;
+	        else node=node->right;
+	    }
+	    
+	}
+	
+	void rightboundry(Node*root,vector<int>&ans){
+	    Node*node=root->right;
+	    vector<int> temp;
+	   
+	    while(node){
+	        if(!isleaf(node)) temp.push_back(node->data);
+	        if(node->right) node=node->right;
+	        else node=node->left;
+	    }
+	    int size=temp.size();
+	    for(int i=size-1;i>=0;i--){
+	        ans.push_back(temp[i]);
+	    }
+	    
+	}
+	
+	void addleavenodes(Node*root,vector<int>&ans){
+	    if(!root) return;
+	    if(isleaf(root)){
+	        ans.push_back(root->data);
+	        return;
+	    }
+	    
+	    if(root->left) addleavenodes(root->left,ans);
+	    if(root->right) addleavenodes(root->right,ans);
+	    
+	}
+	public:
+	vector<int> boundaryTraversal(Node *root) {
+		// code here
+		vector<int>ans;
+		if(!root) return ans;
+		if(!isleaf(root)) ans.push_back(root->data);
+		leftboundry(root,ans);
+		addleavenodes(root,ans);
+		rightboundry(root,ans);
+		
+		
+		return ans;
+	}
+};
