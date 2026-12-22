@@ -1,0 +1,78 @@
+/* Structure of binary tree Node
+class Node {
+  public:
+    int data;
+    Node *left;
+    Node *right;
+
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+};*/
+
+class Solution {
+    void markedparent(Node*root,unordered_map<Node*,Node*>&parent_track,Node*&targetNode,int target){
+        queue<Node*> queue;
+        queue.push(root);
+        
+        while(!queue.empty()){
+            Node* currNode=queue.front();
+            queue.pop();
+            if(currNode->data==target) targetNode=currNode;
+            if(currNode->left){
+                parent_track[currNode->left]=currNode;
+                queue.push(currNode->left);
+            }
+            
+            if(currNode->right){
+                parent_track[currNode->right]=currNode;
+                queue.push(currNode->right);
+            }
+        }
+    }
+  public:
+    int minTime(Node* root, int target) {
+        // code here
+
+        unordered_map<Node*,Node*> parent_track;
+        unordered_map<Node*,bool> visi;
+        Node* targetNode = nullptr;
+        markedparent(root,parent_track,targetNode,target);
+        
+        if (targetNode == nullptr) return 0;
+        queue<Node*> q;
+        q.push(targetNode);
+        visi[targetNode]=true;
+        int sec=0;
+        while(!q.empty()){
+            int size=q.size();
+            
+            
+            for(int i=0;i<size;i++){
+                Node*current = q.front();
+                q.pop();
+                
+                
+                if(current->left && !visi[current->left]){
+                    q.push(current->left);
+                    visi[current->left]=true;
+                }
+
+                if(current->right && !visi[current->right]){
+                    q.push(current->right);
+                    visi[current->right]=true;
+                }
+
+                if(parent_track[current] && !visi[parent_track[current]]){
+                    q.push(parent_track[current]);
+                    visi[parent_track[current]]=true;
+                }
+            }
+            sec++;
+        }
+        return sec-1; //when nothing gets add q=[] and sec=4 so sec-1;
+        
+        
+    }
+};
